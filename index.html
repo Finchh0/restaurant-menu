@@ -5,7 +5,6 @@
     <meta name="description" content="Welcome to The Took Pi's Table. Check out our delicious restaurant menu online!">
     <meta name="keywords" content="The Took Pi's Table, restaurant menu, online menu, food menu">
     <meta charset="UTF-8">
-    <!-- ၃။ Website ရဲ့ ပိုင်ရှင် အမည် -->
     <meta name="author" content="Aung Nada Htun">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Took Pi's Table - Home</title>
@@ -18,6 +17,7 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #e0e1e2; 
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         /* Navbar Style */
@@ -26,16 +26,17 @@
             top: 20px;       
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;      
+            width: 92%;      
             max-width: 1200px;
-            background-color: rgb(233, 217, 210); 
+            background-color: rgba(233, 217, 210, 0.95); 
             backdrop-filter: blur(8px);                 
             -webkit-backdrop-filter: blur(8px);
-            padding: 1.5rem 2rem;
+            padding: 1rem 1.8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 30px;
+            gap: 14px;
+            border-radius: 24px;
             z-index: 1000;
             box-sizing: border-box;
             border: 1px solid rgba(255, 255, 255, 0.2); 
@@ -45,8 +46,8 @@
         nav.scrolled {
             top: 10px;
             width: 95%;
-            padding: 0.8rem 2rem; 
-            background: rgba(255, 255, 255, 0.8); 
+            padding: 0.75rem 1.8rem; 
+            background: rgba(255, 255, 255, 0.88); 
             backdrop-filter: blur(12px); 
             -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
@@ -55,28 +56,33 @@
 
         nav .logo {
             color: #ed722a; 
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: bold;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         nav ul {
             display: flex;
+            flex-wrap: wrap;
             list-style: none;
-            gap: 20px;
+            gap: 12px;
             margin: 0;
             padding: 0;
             align-items: center;
+            justify-content: flex-end;
         }
 
         nav ul li a {
             color: #ed722a;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            padding: 8px 16px;
+            font-size: 0.92rem;
+            padding: 7px 14px;
             border-radius: 20px;
             transition: all 0.3s ease;
+            white-space: nowrap;
+            display: inline-block;
         }
 
         nav ul li a:hover {
@@ -92,13 +98,18 @@
             cursor: pointer;
             font-weight: 600;
             border: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: 0.3s ease;
         }
         .nav-btn:hover { background: #1a1a1a; }
 
         /* Hero Section Style */
         .hero-section {
-            height: 600px; /* COMMENT: စာသားများ အောက်သို့ လျှောဆင်းရန် အမြင့်အား 520px မှ 600px သို့ အနည်းငယ် တိုးမြှင့်လိုက်သည် */
+            height: 600px;
             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
                         url('https://cdn.dribbble.com/userupload/46536572/file/6a6b84fd8300727106b498d7d214813a.jpg?resize=1504x1128&vertical=center');
             background-size: cover;
@@ -111,7 +122,7 @@
             gap: 25px;
             text-align: center;
             color: white;
-            padding-top: 100px; /* COMMENT: FIXED - Navbar အောက် စာသားများ တိုးမဝင်စေရန် padding-top ထည့်သွင်းခြင်း */
+            padding: 110px 20px 40px;
         }
 
         .hero-content h1 {
@@ -397,13 +408,14 @@
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(5px);
+            padding: 15px;
         }
         .modal-content {
             background: white;
-            padding: 30px;
+            padding: 25px;
             border-radius: 20px;
-            width: 90%;
-            max-width: 450px;
+            width: 100%;
+            max-width: 420px;
             position: relative;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
@@ -430,15 +442,37 @@
             .promo-image { width: 100%; height: 200px; }
             .promo-content { padding: 30px 20px; }
         }
+        @media (max-width: 768px) {
+            nav, nav.scrolled {
+                width: 94%;
+                padding: 0.9rem 1.2rem;
+                flex-direction: column;
+                gap: 10px;
+                border-radius: 20px;
+            }
+            nav .logo { font-size: 1.1rem; }
+            nav ul {
+                justify-content: center;
+                gap: 8px;
+            }
+            nav ul li a {
+                font-size: 0.85rem;
+                padding: 6px 11px;
+            }
+            .nav-btn {
+                font-size: 0.85rem;
+                padding: 6px 12px;
+                max-width: 150px;
+            }
+            .hero-section { padding-top: 145px; }
+        }
         @media (max-width: 600px) { 
             .featured-grid, .reviews-grid { grid-template-columns: 1fr; }
-            nav { flex-direction: column; gap: 15px; height: auto; }
             .popup-box { width: calc(100% - 40px); right: 20px; bottom: 175px; }
             .floating-widgets-container { bottom: 20px; right: 20px; }
             .promo-content h2 { font-size: 1.6rem; }
-            .hero-content h1 { font-size: 2.2rem; }
-            /* COMMENT: Responsive ဖြစ်စဉ် ဖုန်းမျက်နှာပြင်တွင်ပါ Navbar လွတ်စေရန် ပတ်ဒင်း ထပ်တိုးပေးခြင်း */
-            .hero-section { padding-top: 160px; height: auto; padding-bottom: 40px; } 
+            .hero-content h1 { font-size: 2.1rem; }
+            .hero-section { padding-top: 165px; height: auto; padding-bottom: 40px; background-attachment: scroll; } 
         }
         
         /* Footer Styles */
@@ -500,29 +534,7 @@
     <h2 class="section-title" style="color: #ec723e;">လူကြိုက်အများဆုံး ဟင်းပွဲများ</h2>
     <p class="section-subtitle" style="color: #ec723e;">ကျွန်ုပ်တို့ဆိုင်၏ နာမည်ကြီးပြီး လက်ရာအမြောက်ဆုံး Signature ဟင်းပွဲများကို မြည်းစမ်းကြည့်လိုက်ပါ။</p>
     
-    <div class="featured-grid">
-        <div class="feat-card">
-            <img src="https://grantourismotravels.com/wp-content/uploads/2015/07/What-to-Eat-in-Myanmar-Mohinga-Noodles-Mandalay-Myanmar-Copyright-2022-Terence-Carter-Grantourismo-T.jpg" alt="မုန့်ဟင်းခါး">
-            <div class="feat-content">
-                <h3>မုန့်ဟင်းခါး</h3>
-                <p>ငါးခူစစ်စစ်နဲ့ အချိုမှုန့် လုံးဝမသုံးဘဲ သဘာဝအတိုင်း ချက်ထားတဲ့ ရိုးရာမုန့်ဟင်းခါး။</p>
-            </div>
-        </div>
-        <div class="feat-card">
-            <img src="https://images.deliveryhero.io/image/fd-mm/LH/g5jx-listing.jpg" alt="ရှမ်းခေါက်ဆွဲ">
-            <div class="feat-content">
-                <h3>ရှမ်းခေါက်ဆွဲ</h3>
-                <p>ရှမ်းပြည်နယ်စစ်စစ်က လာတဲ့ ဆန်ညှပ်ခေါက်ဆွဲနဲ့ အသားနှစ်အနှစ် အရသာစိမ့်အိမှု။</p>
-            </div>
-        </div>
-        <div class="feat-card">
-            <img src="https://thespace.ink/wp-content/uploads/2025/02/Swhe-Yin-Aye.jpg" alt="ရွှေရင်အေး">
-            <div class="feat-content">
-                <h3>ရွှေရင်အေး</h3>
-                <p>ကျောက်ကျော၊ ကောက်ညှင်းနဲ့ အုန်းနို့စစ်စစ်တို့ ပေါင်းစပ်ထားတဲ့ နာမည်ကြီးအချိုပွဲ။</p>
-            </div>
-        </div>
-    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
 
     <div class="view-menu-wrapper">
         <a href="menu.html" class="view-menu-btn">View Full Menu</a>
@@ -533,16 +545,7 @@
     <h2 class="section-title" style="color: #ec723e;">စားသုံးသူများ၏ စကားသံများ</h2>
     <p class="section-subtitle" style="color: #ec723e;">The Took Pi's Table သို့ လာရောက်အားပေးကြသူများ၏ စိတ်ကျေနပ်မှု Feedback များ။</p>
     
-    <div class="reviews-grid" id="reviewsGrid">
-        <div class="review-card">
-            <p>"ဒီဆိုင်က မုန့်ဟင်းခါးက တကယ့်အိမ်ချက်လက်ရာအတိုင်းပဲ။ အရသာက အရမ်းစစ်ပြီး သန့်ရှင်းမှုရှိတယ်။"</p>
-            <div class="review-author">- ဟိန်းချမ်းသူ</div>
-        </div>
-        <div class="review-card">
-            <p>"ရှမ်းခေါက်ဆွဲက ရှယ်ပဲ၊ ဆိုင်အပြင်အဆင်လည်း လှလို့ သူငယ်ချင်းတွေနဲ့ လာစားဖို့ အရမ်းအဆင်ပြေတယ်။"</p>
-            <div class="review-author">- ရီရီမာအေး</div>
-        </div>
-    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
 </div>
 
 <div id="auth-modal" class="modal">
@@ -554,15 +557,14 @@
         </div>
         
         <div id="login-form-box" class="auth-form">
-            <input type="text" id="login-user" placeholder="Username သို့မဟုတ် Email" required>
+            <input type="email" id="login-user" placeholder="Email လိပ်စာ ထည့်ပါ" required>
             <input type="password" id="login-pass" placeholder="Password ထည့်ပါ" required>
             <button class="btn-submit" style="width:100%;" onclick="handleAuth('login')">ဝင်ရောက်မည်</button>
         </div>
 
         <div id="register-form-box" class="auth-form" style="display: none;">
-            <input type="text" id="reg-user" placeholder="Username အသစ်ဖန်တီးပါ" required>
-            <input type="email" id="reg-email" placeholder="Email လိပ်စာထည့်ပါ" required>
-            <input type="password" id="reg-pass" placeholder="Password အသစ်ပေးပါ" required>
+            <input type="email" id="reg-email" placeholder="Email လိပ်စာ ထည့်ပါ" required>
+            <input type="password" id="reg-pass" placeholder="Password အသစ် ပေးပါ" required>
             <button class="btn-submit" style="width:100%;" onclick="handleAuth('register')">အကောင့်ဆောက်မည်</button>
         </div>
     </div>
@@ -619,7 +621,7 @@
         <div class="welcome-text feedback-welcome">
             သင့်ရဲ့ အဖိုးတန်လှတဲ့ Feedback တွေကို မျှဝေပေးခဲ့ပါ။ ရေးသားပြီးတာနဲ့ စာမျက်နှာပေါ်မှာ တိုက်ရိုက် ဖော်ပြပေးသွားမှာ ဖြစ်ပါတယ်။
         </div>
-        <form class="popup-form" onsubmit="handleDirectFeedback(event)">
+        <form class="popup-form" onsubmit="window.handleDirectFeedback(event)">
             <div class="form-group">
                 <label>Your Name</label>
                 <input type="text" id="fbName" placeholder="သခင်အောင်နန္ဒ" required>
@@ -632,6 +634,204 @@
         </form>
     </div>
 </div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { 
+      getAuth, 
+      signOut, 
+      onAuthStateChanged, 
+      signInWithEmailAndPassword, 
+      createUserWithEmailAndPassword, 
+      sendEmailVerification 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { 
+      getFirestore, 
+      collection, 
+      addDoc, 
+      getDocs, 
+      doc, 
+      getDoc, 
+      query, 
+      orderBy 
+    } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_-wDcmFIkhj1E9bw69W0MknJJ1OI0VQg",
+      authDomain: "resturant-71ce6.firebaseapp.com",
+      projectId: "resturant-71ce6",
+      storageBucket: "resturant-71ce6.firebasestorage.app",
+      messagingSenderId: "304195402722",
+      appId: "1:304195402722:web:458c8607f62a68510fd7bb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    onAuthStateChanged(auth, (user) => {
+        const userBtn = document.getElementById('user-nav-btn');
+        if (user) {
+            if (!user.emailVerified) {
+                userBtn.innerText = "Login";
+                userBtn.onclick = () => toggleAuthModal();
+                return;
+            }
+            const currentUserName = user.email.split('@')[0];
+            userBtn.innerText = currentUserName;
+            userBtn.onclick = handleLogout;
+        } else {
+            userBtn.innerText = "Login";
+            userBtn.onclick = () => toggleAuthModal();
+        }
+    });
+
+    window.toggleAuthModal = function() {
+        const modal = document.getElementById('auth-modal');
+        modal.style.display = (modal.style.display === "flex") ? "none" : "flex";
+    };
+
+    function clearAuthInputs() {
+        document.getElementById('login-user').value = "";
+        document.getElementById('login-pass').value = "";
+        document.getElementById('reg-email').value = "";
+        document.getElementById('reg-pass').value = "";
+    }
+
+    window.switchAuthMode = function(mode) {
+        const loginBtn = document.getElementById('toggle-login-btn');
+        const regBtn = document.getElementById('toggle-register-btn');
+        const loginBox = document.getElementById('login-form-box');
+        const regBox = document.getElementById('register-form-box');
+        
+        clearAuthInputs();
+
+        if(mode === 'login') {
+            loginBtn.classList.add('active');
+            regBtn.classList.remove('active');
+            loginBox.style.display = "block";
+            regBox.style.display = "none";
+        } else {
+            regBtn.classList.add('active');
+            loginBtn.classList.remove('active');
+            regBox.style.display = "block";
+            loginBox.style.display = "none";
+        }
+    };
+
+    window.handleAuth = async function(type) {
+        if(type === 'login') {
+            const email = document.getElementById('login-user').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if(!email || !pass) { alert("Email နှင့် Password အပြည့်အစုံ ဖြည့်ပါဦး ရှင့်"); return; }
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+                if (!userCredential.user.emailVerified) {
+                    alert("သင့် Email ကို အတည်မပြုရသေးပါ။ Verification Link ကို နှိပ်ပါရှင့်။");
+                    await signOut(auth);
+                    return;
+                }
+                alert("အကောင့်ဝင်ရောက်မှု အောင်မြင်ပါတယ်ရှင့်!");
+                clearAuthInputs();
+                toggleAuthModal();
+            } catch (error) {
+                alert("Login ဝင်မရပါ: " + error.message);
+            }
+
+        } else {
+            const email = document.getElementById('reg-email').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            if(!email || !pass) { alert("Email နှင့် Password အပြည့်အစုံ ဖြည့်ပါဦး ရှင့်"); return; }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+                await sendEmailVerification(userCredential.user);
+                alert("အကောင့်သစ် တည်ဆောက်ပြီးပါပြီ။ Email ထဲက Verification Link ကို နှိပ်ပြီးမှ Login ဝင်ပါရှင့်။");
+                await signOut(auth);
+                clearAuthInputs();
+                toggleAuthModal();
+            } catch (error) {
+                alert("အကောင့်ဖွင့်မရပါ: " + error.message);
+            }
+        }
+    };
+
+    window.handleLogout = function() {
+        if(confirm("အကောင့်ထဲမှ ထွက်ခွာမှာ သေချာပါသလား ရှင့်?")) {
+            signOut(auth).then(() => { alert("အကောင့်ထဲမှ ထွက်ခွာပြီးပါပြီ။"); });
+        }
+    };
+
+    async function loadReviews() {
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        if (!reviewsGrid) return;
+        try {
+            const q = query(collection(db, "feedbacks"), orderBy("timestamp", "desc"));
+            const querySnapshot = await getDocs(q);
+            reviewsGrid.innerHTML = ""; 
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `<p>"${data.message}"</p><div class="review-author">- ${data.name}</div>`;
+                reviewsGrid.appendChild(card);
+            });
+        } catch (error) { 
+            console.error("Reviews Error: ", error); 
+        }
+    }
+
+    window.handleDirectFeedback = async function(e) {
+        e.preventDefault();
+        const name = document.getElementById('fbName').value;
+        const message = document.getElementById('fbMessage').value;
+        try {
+            await addDoc(collection(db, "feedbacks"), { name, message, timestamp: new Date() });
+            document.getElementById('fbName').value = '';
+            document.getElementById('fbMessage').value = '';
+            togglePopup('feedbackContainer');
+            alert("Feedback ပေးပို့ခြင်းအတွက် ကျေးဇူးတင်ပါတယ်ရှင့်။ 😊");
+            loadReviews();
+        } catch (error) { 
+            alert("Error: " + error.message); 
+        }
+    };
+
+    async function renderFeaturedMenu() {
+      try {
+        const docRef = doc(db, "settings", "featuredMenu");
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          const items = docSnap.data().items || [];
+          const gridContainer = document.getElementById("featuredGrid");
+
+          if (gridContainer && items.length > 0) {
+            gridContainer.innerHTML = items.map(item => {
+              const dishTitle = item.title || item.name || "";
+              return `
+                <div class="feat-card">
+                  <img src="${item.img}" alt="${dishTitle}">
+                  <div class="feat-content">
+                    <h3>${dishTitle}</h3>
+                    <p>${item.desc}</p>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+      } catch (error) {
+        console.error("Error loading featured menu:", error);
+      }
+    }
+
+    loadReviews();
+    renderFeaturedMenu();
+</script>
 
 <script>
     function togglePopup(id) {
@@ -667,7 +867,7 @@
             }
         }).then(response => {
             if (response.ok) {
-                alert("စားပွဲဝိုင်း ဘိုကင်တင်ခြင်း အောင်မြင်ပါတယ်၊ သခင်အောင်နန္ဒရှင့်။ 😊");
+                alert("စားပွဲဝိုင်း ဘိုကင်တင်ခြင်း အောင်မြင်ပါတယ်၊ သခင်ကြီးရှင့်။ 😊");
                 form.reset(); 
                 togglePopup('bookingContainer'); 
             } else {
@@ -680,82 +880,6 @@
             button.innerText = "Book Now";
         });
     });
-
-    function handleDirectFeedback(e) {
-        e.preventDefault();
-        
-        const name = document.getElementById('fbName').value;
-        const message = document.getElementById('fbMessage').value;
-        const reviewsGrid = document.getElementById('reviewsGrid');
-
-        const newCard = document.createElement('div');
-        newCard.className = 'review-card';
-        newCard.innerHTML = `
-            <p>"${message}"</p>
-            <div class="review-author">- ${name}</div>
-        `;
-        reviewsGrid.appendChild(newCard);
-
-        document.getElementById('fbName').value = '';
-        document.getElementById('fbMessage').value = '';
-        togglePopup('feedbackContainer');
-        
-        alert("Feedback ပေးပို့ခြင်းအတွက် ကျေးဇူးတင်ပါတယ်ရှင့်။ 😊");
-    }
-
-    function toggleAuthModal() {
-        const modal = document.getElementById('auth-modal');
-        if(modal.style.display === "flex") {
-            modal.style.display = "none";
-        } else {
-            modal.style.display = "flex";
-        }
-    }
-
-    function clearAuthInputs() {
-        document.getElementById('login-user').value = "";
-        document.getElementById('login-pass').value = "";
-        document.getElementById('reg-user').value = "";
-        document.getElementById('reg-email').value = "";
-        document.getElementById('reg-pass').value = "";
-    }
-
-    function switchAuthMode(mode) {
-        const loginBtn = document.getElementById('toggle-login-btn');
-        const regBtn = document.getElementById('toggle-register-btn');
-        const loginBox = document.getElementById('login-form-box');
-        const regBox = document.getElementById('register-form-box');
-        
-        clearAuthInputs(); 
-
-        if(mode === 'login') {
-            loginBtn.classList.add('active');
-            regBtn.classList.remove('active');
-            loginBox.style.display = "block";
-            regBox.style.display = "none";
-        } else {
-            regBtn.classList.add('active');
-            loginBtn.classList.remove('active');
-            regBox.style.display = "block";
-            loginBox.style.display = "none";
-        }
-    }
-
-    function handleAuth(type) {
-        if(type === 'login') {
-            const user = document.getElementById('login-user').value;
-            if(!user) { alert("အချက်အလက် ဖြည့်ပါဦး ရှင်"); return; }
-            document.getElementById('user-nav-btn').innerText = "Hi, " + user;
-            alert(user + " လူကြီးမင်း အကောင့်ထဲ ဝင်ရောက်ခြင်း အောင်မြင်ပါတယ် ရှင်။");
-        } else {
-            const user = document.getElementById('reg-user').value;
-            if(!user) { alert("အချက်အလက် ဖြည့်ပါဦး ရှင်"); return; }
-            document.getElementById('user-nav-btn').innerText = "Hi, " + user;
-            alert(user + " အကောင့်သစ် တည်ဆောက်မှု အောင်မြင်ပါသည်၊ သခင်အောင်နန္ဒရှင့်။");
-        }
-        clearAuthInputs();
-        toggleAuthModal();
-    }
 
     window.addEventListener('scroll', () => {
         const navbar = document.getElementById('navbar');
@@ -790,12 +914,12 @@
         <div class="footer-section">
             <h4>Follow Us</h4>
             <div class="social-links">
-                <a href="#">FB</a><a href="#">IG</a><a href="#">YT</a>
+                <a href="#">FB</a><a href="#">IG</a><a href="https://www.youtube.com/@ANDisAND0.2" target="_blank">YT</a>
             </div>
         </div>
     </div>
     <div class="footer-bottom">
-        <p>&copy; 2026 The Took Pi Table. All rights reserved. | Designed for သခင်အောင်နန္ဒ</p>
+        <p>&copy; 2026 The Took Pi Table. All rights reserved. | Designed for သခင်ကြီး</p>
     </div>
 </footer>
 </body>
