@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,6 +13,7 @@
             min-height: 100vh;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
         }
 
         body::before {
@@ -28,34 +28,33 @@
             z-index: -1;
         }
 
-        /* FIXED: Menu Page နှင့် ပုံစံတူ Navbar Design ညှိခြင်း */
         nav {
             position: fixed; 
             top: 20px;       
             left: 50%;
             transform: translateX(-50%);
-            width: 90%;      
+            width: 92%;      
             max-width: 1200px;
-            background-color: rgb(233, 217, 210); 
+            background-color: rgba(233, 217, 210, 0.95); 
             backdrop-filter: blur(8px);                 
             -webkit-backdrop-filter: blur(8px);
-            padding: 1.5rem 2rem;
+            padding: 1rem 1.8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-radius: 16px; /* Menu Page နှင့် ကိုက်ညီအောင် ၁၆px ပြောင်းလဲထားသည် */
+            gap: 14px;
+            border-radius: 16px;
             z-index: 1000;
             box-sizing: border-box;
             border: 1px solid rgba(255, 255, 255, 0.2); 
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
         }
 
-        /* Scroll ဆွဲလိုက်တဲ့အခါ ဖြစ်သွားမယ့် Glassmorphism ပုံစံ */
         nav.scrolled {
             top: 10px;
             width: 95%;
-            padding: 0.8rem 2rem; 
-            background: rgba(255, 255, 255, 0.8); 
+            padding: 0.75rem 1.8rem; 
+            background: rgba(255, 255, 255, 0.88); 
             backdrop-filter: blur(12px); 
             -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
@@ -64,28 +63,33 @@
 
         nav .logo {
             color: #ed722a; 
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: bold;
             letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         nav ul {
             display: flex;
+            flex-wrap: wrap;
             list-style: none;
-            gap: 30px;
+            gap: 14px;
             margin: 0;
             padding: 0;
-            align-items: center; /* FIXED: Navbar အတွင်းရှိ စာသားများ အလယ်ဗဟို၌ တစ်တန်းတည်း ညီနေစေရန် */
+            align-items: center;
+            justify-content: flex-end;
         }
 
         nav ul li a {
-            color: #ed722a; /* Menu Page အတိုင်း ပုံမှန်စာသားအရောင် ပြောင်းလဲထားသည် */
+            color: #ed722a;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            padding: 8px 16px;
+            font-size: 0.92rem;
+            padding: 7px 14px;
             border-radius: 20px;
             transition: all 0.3s ease;
+            white-space: nowrap;
+            display: inline-block;
         }
 
         nav ul li a:hover {
@@ -101,15 +105,18 @@
             cursor: pointer;
             font-weight: 600;
             border: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
             transition: 0.3s ease;
         }
         .nav-btn:hover { background: #1a1a1a; }
 
-        /* FIXED: Categories Button မရှိသဖြင့် Container ထိပ်ပိုင်းနေရာလွတ်အား စနစ်တကျပြင်ဆင်ခြင်း */
         .container { 
             max-width: 1100px; 
-            margin: 120px auto 60px; /* Navbar အောက် တိုးမဝင်စေရန် margin-top 120px ပြောင်းထားသည် */
+            margin: 120px auto 60px;
             padding: 40px;
             background: rgba(255, 255, 255, 0.6);
             border-radius: 40px;
@@ -117,7 +124,6 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.1);
         }
 
-        /* --- Owner Profile Block with Hover Animation --- */
         .owner-header {
             display: flex;
             align-items: center;
@@ -127,16 +133,14 @@
             border-radius: 30px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             margin-bottom: 60px;
-            /* COMMENT: Animation ချောမွေ့စွာ ဖြစ်ပေါ်စေရန် transition ထည့်သွင်းခြင်း */
             transition: all 0.4s ease; 
         }
 
-        /* COMMENT: အဖွဲ့ဝင်ကတ်များကဲ့သို့ Hover လုပ်လျှင် ပုံရိပ်ကြီးလာပြီး Shadow ထွက်လာစေရန် */
         .owner-header:hover {
-            transform: scale(1.02); /* Card အကျယ်ကြီးဖြစ်၍ မပျက်စေရန် scale ကို အနည်းငယ်ပဲ တင်ထားသည် */
+            transform: scale(1.02);
             box-shadow: 0 15px 35px rgb(244, 126, 63);
         }
-        /* Hexagon Shape for Owner */
+
         .owner-frame {
             width: 200px;
             height: 220px;
@@ -168,7 +172,6 @@
             border-bottom: 10px solid #ec723e;
         }
 
-        /* --- Team Cards --- */
         .team-section { text-align: center; }
         .team-section h2 { font-size: 2rem; margin-bottom: 30px; color: #1a1a1a; }
 
@@ -179,17 +182,16 @@
             margin-top: 40px;
         }
 
-        /* COMMENT: ကတ်ပြားအားလုံး၏ Height နှင့် Width ကို ညီညာစေရန် ပြင်ဆင်ထားသော အပိုင်း */
         .team-card {
             background: #ed722a;
-            padding: 40px 25px; /* Content ဆန့်စေရန် padding အနည်းငယ် ညှိထားသည် */
+            padding: 40px 25px;
             border-radius: 50px;
             border: 3px solid #ffffff;
-            height: 100%; /* COMMENT: စာသားအနည်းအများပေါ်မူတည်ပြီး ကတ်များ၏ အမြင့်ကို တစ်ပြေးညီဖြစ်စေရန် height 100% ပြောင်းလဲထားသည် */
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start; /* COMMENT: ကတ်အတွင်းရှိ element များ သေသပ်စွာ အပေါ်မှ အောက်သို့ တန်းစီနေစေရန် */
+            justify-content: flex-start;
             transition: all 0.4s ease;
         }
 
@@ -199,14 +201,14 @@
         }
 
         .member-img-placeholder {
-            width: 160px; /* COMMENT: ကတ်အရွယ်အစားနှင့် မျှတစေရန် ပုံအကျယ်အား ၁၆၀px သို့ ညှိထားသည် */
+            width: 160px;
             height: 160px;
             background: #f0f0f0;
             margin-bottom: 25px;
             border-radius: 30px;
             overflow: hidden;
             border: 2px solid #ffffff;
-            flex-shrink: 0; /* COMMENT: စာသားများလာပါက ပုံပုံသဏ္ဍာန် ပျက်မသွားစေရန် */
+            flex-shrink: 0;
         }
 
         .member-img-placeholder img {
@@ -216,19 +218,33 @@
         }
 
         .team-card h3 {
-            font-size: 1.4rem; /* COMMENT: ကတ်အကျယ်နှင့် လိုက်ဖက်ညီစေရန် ဖောင့်ဆိုက်အနည်းငယ် ညှိထားသည် */
-            margin-bottom: 15px;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
             color: white;
+        }
+
+        .team-card .staff-role {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: #fff3eb;
         }
 
         .team-card p {
-            font-size: 1rem; /* COMMENT: စာသားဖတ်ရ ရှင်းလင်းစေရန် ၁rem သို့ ညှိထားသည် */
+            font-size: 1rem;
             color: white;
-            line-height: 1.5; /* COMMENT: စာကြောင်းများ ကပ်မနေစေရန် */
+            line-height: 1.5;
             text-align: center;
         }
 
-        /* --- Business Info Block --- */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 1rem;
+        }
+
         .business-info-block {
             background: #ffffff;
             color: rgb(0, 0, 0);
@@ -241,7 +257,6 @@
         .business-info-block h2 { color: #ec723e; margin-bottom: 20px; font-size: 2rem; }
         .business-info-block p { max-width: 800px; margin: 0 auto; font-size: 1.2rem; opacity: 0.9; }
 
-        /* Authentication Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -251,6 +266,7 @@
             justify-content: center;
             align-items: center;
             backdrop-filter: blur(5px);
+            padding: 15px;
         }
         .modal-content {
             background: white;
@@ -281,7 +297,6 @@
         }
         .btn-submit:hover { background: #1a1a1a; }
 
-        /* Footer Styles */
         footer {
             background-color: #1a1a1a;
             color: #ffffff;
@@ -369,12 +384,36 @@
             color: #636e72;
         }
 
-        @media (max-width: 768px) {
-            .footer-container { grid-template-columns: repeat(2, 1fr); }
-            .team-grid { grid-template-columns: 1fr; }
-            .owner-header { flex-direction: column; text-align: center; }
+        @media (max-width: 900px) {
+            .team-grid { grid-template-columns: repeat(2, 1fr); gap: 25px; }
         }
-        @media (max-width: 480px) { .footer-container { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            nav, nav.scrolled {
+                width: 94%;
+                padding: 0.9rem 1.2rem;
+                flex-direction: column;
+                gap: 10px;
+                border-radius: 20px;
+            }
+            nav .logo { font-size: 1.1rem; }
+            nav ul { justify-content: center; gap: 8px; }
+            nav ul li a { font-size: 0.85rem; padding: 6px 11px; }
+            .nav-btn { font-size: 0.85rem; padding: 6px 12px; max-width: 150px; }
+            .container { margin: 145px 15px 40px; padding: 24px 18px; border-radius: 26px; }
+            .footer-container { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: 1fr; gap: 24px; }
+            .owner-header { flex-direction: column; text-align: center; padding: 24px 18px; gap: 20px; }
+            .owner-bio { border-radius: 24px; padding: 18px 20px; justify-content: center; }
+            .business-info-block { padding: 40px 20px; border-radius: 26px; }
+            .business-info-block h2 { font-size: 1.5rem; }
+            .business-info-block p { font-size: 1rem; }
+        }
+        @media (max-width: 480px) {
+            .footer-container { grid-template-columns: 1fr; }
+            .owner-frame { width: 150px; height: 165px; }
+            .team-card { padding: 28px 18px; border-radius: 32px; }
+            .member-img-placeholder { width: 130px; height: 130px; }
+        }
     </style>
 </head>
 <body>
@@ -393,45 +432,16 @@
 <div class="container">
     <section class="owner-header">
         <div class="owner-frame">
-            <img src="https://avatarfiles.alphacoders.com/378/thumb-350-378520.webp" alt="Owner"> 
+            <img id="founderImg" src="" alt="Owner">
         </div>
         <div class="owner-bio">
-            <p>"Mrs. Took Pi တည်ထောင်ထားတဲ့ တို့ရဲ့ The Took Pi's Table ဟာ 
-                မြန်မာ့ရိုးရာအစားအစာတွေကို စေတနာအရင်းခံကာ မိသားစုထမင်းဝိုင်းလို 
-                နွေးထွေးမှုမျိုးနဲ့ ရှင့်ဆီ အရောက်ပို့ဆောင်ပေးနေပါတယ်။ အရသာနှင့် အရည်အသွေးအပြင် 
-                လူကြီးမင်းတို့ရဲ့ စိတ်ကျေနပ်မှုကိုပါ အပြည့်အဝပေးစွမ်းနိုင်ဖို့ တို့အမြဲ ကြိုးပမ်းနေပါတယ် ရှင်။"
-            </p>
+            <p id="founderBio"></p>
         </div>
     </section>
 
     <section class="team-section">
         <h2 style="color: #ed722a;">ကျွန်ုပ်တို့၏အဖွဲ့သားများ</h2>
-        <div class="team-grid">
-            <div class="team-card">
-                <div class="member-img-placeholder">
-                    <img src="https://images.immediate.co.uk/production/volatile/sites/3/2023/12/The-Boy-and-the-Heron--d85f32b.png" alt="Team 1">
-                </div>
-                <h3>အောင်နန္ဒထွန်း</h3>
-                <h3>(စားဖိုမှူးချုပ်)</h3>
-                <p>ဟင်းလျာများ၏ အရသာစစ်စစ်ကို ဖန်တီး အဓိကကြပ်မတ်ပေးသူ ဖြစ်ပါသည်။</p>
-            </div>
-            <div class="team-card">
-                <div class="member-img-placeholder">
-                    <img src="https://i.redd.it/im-confused-about-koby-v0-ky8tmzlbfdkd1.jpg?width=190&format=pjpg&auto=webp&s=3b28e23fde17a99945f6014347d0d1c19f98b57a" alt="Team 2">
-                </div>
-                <h3>ဝမ်းမောင်မောင်သန့်</h3>
-                <h3>(ဝန်ဆောင်မှုပေးသူ)</h3>
-                <p>စားသုံးသူများ၏ လိုအပ်ချက်ကို ဖြည့်ဆည်းပေးသူ ဖြစ်ပါသည်။ </p>
-            </div>
-            <div class="team-card">
-                <div class="member-img-placeholder">
-                    <img src="https://www.fortressofsolitude.co.za/wp-content/uploads/2024/07/Emilia-Re-Zero.jpeg" alt="Team 3">
-                </div>
-                <h3>ကေဇင်</h3>
-                <h3>(ငွေကိုင်)</h3>
-                <p>နေ့စဉ်အရောင်းစာရင်းများကို စနစ်တကျ မှတ်တမ်းတင်သူ ဖြစ်ပါသည်။</p>
-            </div>
-        </div>
+        <div class="team-grid" id="teamGrid"></div>
     </section>
 
     <section class="business-info-block">
@@ -501,6 +511,127 @@
     </div>
 </footer>
 
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_-wDcmFIkhj1E9bw69W0MknJJ1OI0VQg",
+      authDomain: "resturant-71ce6.firebaseapp.com",
+      projectId: "resturant-71ce6",
+      storageBucket: "resturant-71ce6.firebasestorage.app",
+      messagingSenderId: "304195402722",
+      appId: "1:304195402722:web:458c8607f62a68510fd7bb",
+      measurementId: "G-R7RL9RBQGC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentFirebaseUser = null;
+
+    onAuthStateChanged(auth, async (user) => {
+        currentFirebaseUser = user;
+        const navBtn = document.getElementById("user-nav-btn");
+        if (!navBtn) return;
+
+        if (user) {
+            let displayLabel = user.email ? user.email.split("@")[0] : "Account";
+            try {
+                const userSnap = await getDoc(doc(db, "users", user.uid));
+                if (userSnap.exists()) {
+                    const uData = userSnap.data();
+                    displayLabel = uData.username || uData.name || displayLabel;
+                }
+            } catch (e) {
+                console.error("Error loading user profile:", e);
+            }
+            navBtn.innerText = displayLabel;
+            navBtn.title = "Click to Logout";
+        } else {
+            navBtn.innerText = "Login";
+            navBtn.title = "Login";
+        }
+    });
+
+    window.handleNavAuthClick = async function() {
+        if (currentFirebaseUser) {
+            if (confirm("Logout ထွက်မှာ သေချာပါသလားရှင့်?")) {
+                try {
+                    await signOut(auth);
+                    alert("Logout ထွက်ပြီးပါပြီ ရှင်။");
+                } catch (err) {
+                    alert("Logout Error: " + err.message);
+                }
+            }
+        } else {
+            const modal = document.getElementById('auth-modal');
+            if (modal) {
+                modal.style.display = modal.style.display === "flex" ? "none" : "flex";
+            }
+        }
+    };
+
+    async function loadFounderProfile() {
+        const founderImgEl = document.getElementById("founderImg");
+        const founderBioEl = document.getElementById("founderBio");
+        if (!founderImgEl || !founderBioEl) return;
+
+        try {
+            const docSnap = await getDoc(doc(db, "settings", "founder"));
+            if (!docSnap.exists()) return;
+
+            const data = docSnap.data();
+            if (data.img) founderImgEl.src = data.img;
+            if (data.bio) founderBioEl.textContent = data.bio;
+        } catch (err) {
+            console.error("Error loading founder profile:", err);
+        }
+    }
+
+    async function loadTeamMembers() {
+        const teamGrid = document.getElementById("teamGrid");
+        if (!teamGrid) return;
+
+        try {
+            const querySnapshot = await getDocs(collection(db, "staff"));
+            if (querySnapshot.empty) {
+                teamGrid.innerHTML = `<p class="empty-state">Staff စာရင်း မရှိသေးပါ။</p>`;
+                return;
+            }
+
+            let cardsHTML = "";
+            querySnapshot.forEach((docSnap) => {
+                const s = docSnap.data();
+                const imgSrc = s.img || "https://via.placeholder.com/160?text=Staff";
+                const nameText = s.name || "";
+                const titleText = s.title ? `(${s.title})` : "";
+                const dutyText = s.duty || "";
+
+                cardsHTML += `
+                    <div class="team-card">
+                        <div class="member-img-placeholder">
+                            <img src="${imgSrc}" alt="${nameText}">
+                        </div>
+                        <h3>${nameText}</h3>
+                        <div class="staff-role">${titleText}</div>
+                        <p>${dutyText}</p>
+                    </div>
+                `;
+            });
+
+            teamGrid.innerHTML = cardsHTML;
+        } catch (err) {
+            console.error("Error loading team members:", err);
+        }
+    }
+
+    loadFounderProfile();
+    loadTeamMembers();
+</script>
+
 <script>
     window.addEventListener('scroll', () => {
         const navbar = document.getElementById('navbar');
@@ -511,10 +642,13 @@
         }
     });
 
-    // FIXED: Authentication Handling Scripts
     function toggleAuthModal() {
+        if (typeof window.handleNavAuthClick === "function") {
+            window.handleNavAuthClick();
+            return;
+        }
         const modal = document.getElementById('auth-modal');
-        if(modal.style.display === "flex") {
+        if (modal.style.display === "flex") {
             modal.style.display = "none";
         } else {
             modal.style.display = "flex";
